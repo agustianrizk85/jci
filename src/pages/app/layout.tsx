@@ -34,7 +34,7 @@ const NAV_ITEMS = [
 ];
 
 // Pages that are built and ready
-const READY_PATHS = new Set(["/app/members", "/app/projects", "/app/tasks", "/app/financials"]);
+const READY_PATHS = new Set(["/app/members", "/app/projects", "/app/tasks", "/app/financials", "/app/roadmap"]);
 
 export default function AppLayout() {
   const { removeUser } = useAuth();
