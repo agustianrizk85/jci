@@ -188,7 +188,7 @@ function NewsletterCard({
         {/* Page count badge */}
         <div className="absolute top-3 right-3">
           <span className="text-[11px] font-semibold bg-black/60 text-white px-2 py-1 rounded-full">
-            {newsletter.pageImageIds.length} page{newsletter.pageImageIds.length !== 1 ? "s" : ""}
+            {(newsletter.pageImageIds ?? []).length} page{(newsletter.pageImageIds ?? []).length !== 1 ? "s" : ""}
           </span>
         </div>
       </div>
