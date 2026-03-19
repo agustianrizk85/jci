@@ -9,6 +9,7 @@
  */
 
 import type * as financials from "../financials.js";
+import type * as kpi from "../kpi.js";
 import type * as members from "../members.js";
 import type * as projects from "../projects.js";
 import type * as roadmap from "../roadmap.js";
@@ -23,6 +24,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   financials: typeof financials;
+  kpi: typeof kpi;
   members: typeof members;
   projects: typeof projects;
   roadmap: typeof roadmap;
