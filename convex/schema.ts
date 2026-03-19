@@ -95,11 +95,13 @@ export default defineSchema({
 
   newsletters: defineTable({
     title: v.string(),
-    content: v.string(),
+    description: v.optional(v.string()),
+    coverImageId: v.optional(v.id("_storage")),
+    pageImageIds: v.array(v.id("_storage")),
     generatedAt: v.string(),
     status: v.union(
       v.literal("draft"),
-      v.literal("sent"),
+      v.literal("published"),
     ),
   }),
 });
