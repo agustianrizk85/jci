@@ -75,7 +75,7 @@ function NewsletterFormContent({
     coverImageId?: Id<"_storage">;
     coverUrl: string | null;
     pageUrls: PageImage[];
-    status: "draft" | "published";
+    status: "draft" | "published" | "sent";
   };
   isEdit: boolean;
   onClose: () => void;

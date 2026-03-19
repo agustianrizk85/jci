@@ -19,9 +19,9 @@ type NewsletterListItem = {
   title: string;
   description?: string;
   coverUrl: string | null;
-  pageImageIds: Id<"_storage">[];
+  pageImageIds?: Id<"_storage">[];
   generatedAt: string;
-  status: "draft" | "published";
+  status: "draft" | "published" | "sent";
 };
 
 export default function NewsletterTab() {
@@ -177,7 +177,7 @@ function NewsletterCard({
         <div className="absolute top-3 left-3">
           <span className={cn(
             "text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full",
-            newsletter.status === "published"
+            newsletter.status === "published" || newsletter.status === "sent"
               ? "bg-emerald-500/90 text-white"
               : "bg-amber-500/90 text-white",
           )}>

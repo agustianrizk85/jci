@@ -97,11 +97,13 @@ export default defineSchema({
     title: v.string(),
     description: v.optional(v.string()),
     coverImageId: v.optional(v.id("_storage")),
-    pageImageIds: v.array(v.id("_storage")),
+    pageImageIds: v.optional(v.array(v.id("_storage"))),
+    content: v.optional(v.string()),
     generatedAt: v.string(),
     status: v.union(
       v.literal("draft"),
       v.literal("published"),
+      v.literal("sent"),
     ),
   }),
 });
