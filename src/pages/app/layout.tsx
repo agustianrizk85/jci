@@ -1,7 +1,6 @@
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/use-auth.ts";
 import {
-  Shield,
   Users,
   LayoutDashboard,
   FolderKanban,
@@ -71,9 +70,7 @@ export default function AppLayout() {
     </AuthLoading>
     <Unauthenticated>
       <div className="min-h-screen flex flex-col items-center justify-center gap-6 p-6 bg-background">
-        <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center">
-          <Shield className="w-7 h-7 text-primary-foreground" />
-        </div>
+        <img src="/logo-jci.png" alt="JCI Jakarta" className="w-14 h-14 rounded-xl object-contain" />
         <div className="text-center space-y-2">
           <h1 className="text-2xl font-extrabold text-foreground">Sign in required</h1>
           <p className="text-muted-foreground">Please sign in to access JCI Jakarta Tracker</p>
@@ -100,9 +97,7 @@ export default function AppLayout() {
         >
           {/* Logo */}
           <div className="flex items-center gap-3 px-5 py-5 border-b border-sidebar-border">
-            <div className="w-9 h-9 rounded-lg bg-sidebar-primary flex items-center justify-center">
-              <Shield className="w-5 h-5 text-sidebar-primary-foreground" />
-            </div>
+            <img src="/logo-jci.png" alt="JCI Jakarta" className="w-9 h-9 rounded-lg object-contain" />
             <div className="flex flex-col">
               <span className="text-sm font-bold leading-tight">JCI Jakarta</span>
               <span className="text-[10px] font-medium text-sidebar-primary tracking-widest uppercase">
