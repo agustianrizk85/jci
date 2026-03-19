@@ -81,6 +81,10 @@ export default defineSchema({
   })
     .index("by_task", ["taskId"]),
 
+  divisions: defineTable({
+    name: v.string(),
+  }).index("by_name", ["name"]),
+
   surveys: defineTable({
     projectName: v.string(),
     respondentName: v.string(),

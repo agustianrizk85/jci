@@ -12,6 +12,7 @@ import FinancialsPage from "./pages/app/financials/page.tsx";
 import RoadmapPage from "./pages/app/roadmap/page.tsx";
 import KpiPage from "./pages/app/kpi/page.tsx";
 import ReportsPage from "./pages/app/reports/page.tsx";
+import SettingsPage from "./pages/app/settings/page.tsx";
 
 export default function App() {
   return (
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/app/roadmap" element={<RoadmapPage />} />
             <Route path="/app/kpi" element={<KpiPage />} />
             <Route path="/app/reports" element={<ReportsPage />} />
+            <Route path="/app/settings" element={<SettingsPage />} />
           </Route>
 
           {/* Legacy redirect */}
