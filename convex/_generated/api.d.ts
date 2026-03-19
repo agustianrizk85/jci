@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as activityLogs from "../activityLogs.js";
+import type * as comments from "../comments.js";
 import type * as dashboard from "../dashboard.js";
 import type * as financials from "../financials.js";
 import type * as kpi from "../kpi.js";
@@ -26,6 +28,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  activityLogs: typeof activityLogs;
+  comments: typeof comments;
   dashboard: typeof dashboard;
   financials: typeof financials;
   kpi: typeof kpi;

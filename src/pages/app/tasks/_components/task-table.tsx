@@ -1,12 +1,13 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { StatusBadge, PriorityBadge, formatDate, formatCurrency } from "@/pages/app/_components/status-badges.tsx";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Eye } from "lucide-react";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 import { toast } from "sonner";
 import { useState } from "react";
 import TaskFormDialog from "./task-form-dialog.tsx";
+import TaskDetailDialog from "./task-detail-dialog.tsx";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { ConvexError } from "convex/values";
 
@@ -23,6 +24,7 @@ export default function TaskTable({
 }) {
   const removeTask = useMutation(api.tasks.remove);
   const [editTask, setEditTask] = useState<Doc<"tasks"> | null>(null);
+  const [detailTask, setDetailTask] = useState<Doc<"tasks"> | null>(null);
 
   const handleDelete = async (task: Doc<"tasks">) => {
     try {
@@ -81,6 +83,9 @@ export default function TaskTable({
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      <Button size="icon-sm" variant="ghost" onClick={() => setDetailTask(task)} title="View details">
+                        <Eye className="w-3.5 h-3.5" />
+                      </Button>
                       <Button size="icon-sm" variant="ghost" onClick={() => setEditTask(task)}>
                         <Pencil className="w-3.5 h-3.5" />
                       </Button>
@@ -104,6 +109,14 @@ export default function TaskTable({
           memberNames={memberNames}
           projectNames={projectNames}
           divisions={divisions}
+        />
+      )}
+
+      {detailTask && (
+        <TaskDetailDialog
+          open={!!detailTask}
+          onOpenChange={(open) => { if (!open) setDetailTask(null); }}
+          task={detailTask}
         />
       )}
     </>

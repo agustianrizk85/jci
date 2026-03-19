@@ -63,7 +63,24 @@ export default defineSchema({
     .index("by_division", ["division"])
     .index("by_priority", ["priority"]),
 
-  // Future tables for upcoming milestones
+  comments: defineTable({
+    taskId: v.id("tasks"),
+    authorName: v.string(),
+    authorTokenIdentifier: v.string(),
+    body: v.string(),
+    createdAt: v.string(),
+  })
+    .index("by_task", ["taskId"]),
+
+  activityLogs: defineTable({
+    taskId: v.id("tasks"),
+    actorName: v.string(),
+    action: v.string(),
+    detail: v.optional(v.string()),
+    createdAt: v.string(),
+  })
+    .index("by_task", ["taskId"]),
+
   surveys: defineTable({
     projectName: v.string(),
     respondentName: v.string(),

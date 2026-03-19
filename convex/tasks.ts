@@ -46,7 +46,24 @@ export const create = mutation({
     if (!identity) {
       throw new ConvexError({ code: "UNAUTHENTICATED", message: "User not logged in" });
     }
-    return await ctx.db.insert("tasks", args);
+
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_token", (q) => q.eq("tokenIdentifier", identity.tokenIdentifier))
+      .unique();
+    const actorName = user?.name ?? identity.name ?? "Unknown";
+
+    const taskId = await ctx.db.insert("tasks", args);
+
+    await ctx.db.insert("activityLogs", {
+      taskId,
+      actorName,
+      action: "created",
+      detail: `Created task "${args.title}"`,
+      createdAt: new Date().toISOString(),
+    });
+
+    return taskId;
   },
 });
 
@@ -81,12 +98,49 @@ export const update = mutation({
     if (!identity) {
       throw new ConvexError({ code: "UNAUTHENTICATED", message: "User not logged in" });
     }
+
+    const user = await ctx.db
+      .query("users")
+      .withIndex("by_token", (q) => q.eq("tokenIdentifier", identity.tokenIdentifier))
+      .unique();
+    const actorName = user?.name ?? identity.name ?? "Unknown";
+
+    const existing = await ctx.db.get(args.taskId);
+    if (!existing) {
+      throw new ConvexError({ code: "NOT_FOUND", message: "Task not found" });
+    }
+
     const { taskId, ...updates } = args;
     const filteredUpdates: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(updates)) {
       if (value !== undefined) filteredUpdates[key] = value;
     }
     await ctx.db.patch(taskId, filteredUpdates);
+
+    // Log field changes as activity
+    const FIELD_LABELS: Record<string, string> = {
+      title: "Title", status: "Status", priority: "Priority", picName: "PIC",
+      division: "Division", deadline: "Deadline", budget: "Budget",
+      budgetRealization: "Realization", lpjSubmitted: "LPJ", projectName: "Project",
+      note: "Notes", attendeeCount: "Attendees",
+    };
+    const changes: string[] = [];
+    for (const [key, value] of Object.entries(filteredUpdates)) {
+      const label = FIELD_LABELS[key] ?? key;
+      const oldVal = (existing as Record<string, unknown>)[key];
+      if (oldVal !== value) {
+        changes.push(`${label}: ${String(oldVal ?? "—")} → ${String(value)}`);
+      }
+    }
+    if (changes.length > 0) {
+      await ctx.db.insert("activityLogs", {
+        taskId,
+        actorName,
+        action: "updated",
+        detail: changes.join(", "),
+        createdAt: new Date().toISOString(),
+      });
+    }
   },
 });
 
