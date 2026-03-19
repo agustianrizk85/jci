@@ -108,7 +108,7 @@ export const remove = mutation({
     }
 
     // Clean up storage files
-    for (const pageId of nl.pageImageIds) {
+    for (const pageId of nl.pageImageIds ?? []) {
       await ctx.storage.delete(pageId);
     }
     if (nl.coverImageId) {
