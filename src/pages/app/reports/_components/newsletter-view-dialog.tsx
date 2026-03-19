@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Mail } from "lucide-react";
 import { useState } from "react";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
 
@@ -77,7 +77,13 @@ export default function NewsletterViewDialog({
 
         {/* Page image */}
         <div className="px-4 pb-6 pt-2">
-          {pages[currentPage]?.url ? (
+          {totalPages === 0 ? (
+            <div className="aspect-[3/4] bg-muted/50 rounded-lg flex flex-col items-center justify-center text-muted-foreground gap-3">
+              <Mail className="w-10 h-10 text-muted-foreground/40" />
+              <p className="text-sm font-medium">No pages uploaded yet</p>
+              <p className="text-xs">Edit this newsletter to add page images</p>
+            </div>
+          ) : pages[currentPage]?.url ? (
             <img
               src={pages[currentPage].url ?? undefined}
               alt={`${newsletter.title} - Page ${currentPage + 1}`}

@@ -60,7 +60,7 @@ export default function NewsletterTab() {
   };
 
   const draftCount = newsletters.filter((n) => n.status === "draft").length;
-  const publishedCount = newsletters.filter((n) => n.status === "published").length;
+  const publishedCount = newsletters.filter((n) => n.status === "published" || n.status === "sent").length;
 
   return (
     <div className="space-y-6">
