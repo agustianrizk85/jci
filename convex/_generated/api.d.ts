@@ -9,6 +9,8 @@
  */
 
 import type * as members from "../members.js";
+import type * as projects from "../projects.js";
+import type * as tasks from "../tasks.js";
 import type * as users from "../users.js";
 
 import type {
@@ -19,6 +21,8 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   members: typeof members;
+  projects: typeof projects;
+  tasks: typeof tasks;
   users: typeof users;
 }>;
 

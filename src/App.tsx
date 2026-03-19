@@ -5,6 +5,8 @@ import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AppLayout from "./pages/app/layout.tsx";
 import MembersPage from "./pages/app/members/page.tsx";
+import ProjectsPage from "./pages/app/projects/page.tsx";
+import TasksPage from "./pages/app/tasks/page.tsx";
 import DashboardComingSoon from "./pages/dashboard/coming-soon.tsx";
 
 export default function App() {
@@ -19,6 +21,8 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route path="/app" element={<DashboardComingSoon />} />
             <Route path="/app/members" element={<MembersPage />} />
+            <Route path="/app/projects" element={<ProjectsPage />} />
+            <Route path="/app/tasks" element={<TasksPage />} />
           </Route>
 
           {/* Legacy redirect */}
