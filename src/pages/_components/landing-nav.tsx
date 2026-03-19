@@ -30,7 +30,7 @@ export default function LandingNav() {
               <SignInButton />
             </Unauthenticated>
             <Authenticated>
-              <Button size="sm" onClick={() => navigate("/dashboard")}>
+              <Button size="sm" onClick={() => navigate("/app")}>
                 Open Dashboard
               </Button>
             </Authenticated>

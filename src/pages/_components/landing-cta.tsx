@@ -40,7 +40,7 @@ export default function LandingCTA() {
                 <Button
                   size="lg"
                   variant="secondary"
-                  onClick={() => navigate("/dashboard")}
+                  onClick={() => navigate("/app")}
                   className="gap-2"
                 >
                   Go to Dashboard <ArrowRight className="w-4 h-4" />

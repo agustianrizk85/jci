@@ -62,7 +62,7 @@ export default function LandingHero() {
               <SignInButton />
             </Unauthenticated>
             <Authenticated>
-              <Button size="lg" onClick={() => navigate("/dashboard")} className="gap-2">
+              <Button size="lg" onClick={() => navigate("/app")} className="gap-2">
                 Open Dashboard <ArrowRight className="w-4 h-4" />
               </Button>
             </Authenticated>

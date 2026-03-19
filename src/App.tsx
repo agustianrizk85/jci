@@ -3,6 +3,8 @@ import { DefaultProviders } from "./components/providers/default.tsx";
 import AuthCallback from "./pages/auth/Callback.tsx";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import AppLayout from "./pages/app/layout.tsx";
+import MembersPage from "./pages/app/members/page.tsx";
 import DashboardComingSoon from "./pages/dashboard/coming-soon.tsx";
 
 export default function App() {
@@ -12,8 +14,17 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/auth/callback" element={<AuthCallback />} />
-          <Route path="/dashboard" element={<DashboardComingSoon />} />
-          <Route path="/dashboard/*" element={<Navigate to="/dashboard" replace />} />
+
+          {/* App routes with sidebar layout */}
+          <Route element={<AppLayout />}>
+            <Route path="/app" element={<DashboardComingSoon />} />
+            <Route path="/app/members" element={<MembersPage />} />
+          </Route>
+
+          {/* Legacy redirect */}
+          <Route path="/dashboard" element={<Navigate to="/app" replace />} />
+          <Route path="/dashboard/*" element={<Navigate to="/app" replace />} />
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
