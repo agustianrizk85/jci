@@ -1,13 +1,14 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { StatusBadge, PriorityBadge, formatDate, formatCurrency } from "@/pages/app/_components/status-badges.tsx";
-import { Pencil, Trash2, Eye } from "lucide-react";
+import { Pencil, Trash2, Eye, CalendarPlus } from "lucide-react";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 import { toast } from "sonner";
 import { useState } from "react";
 import TaskFormDialog from "./task-form-dialog.tsx";
 import TaskDetailDialog from "./task-detail-dialog.tsx";
+import { taskToCalendarUrl } from "@/pages/app/_components/google-calendar.ts";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { ConvexError } from "convex/values";
 
@@ -83,6 +84,11 @@ export default function TaskTable({
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      <a href={taskToCalendarUrl(task)} target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">
+                        <Button size="icon-sm" variant="ghost">
+                          <CalendarPlus className="w-3.5 h-3.5 text-primary" />
+                        </Button>
+                      </a>
                       <Button size="icon-sm" variant="ghost" onClick={() => setDetailTask(task)} title="View details">
                         <Eye className="w-3.5 h-3.5" />
                       </Button>

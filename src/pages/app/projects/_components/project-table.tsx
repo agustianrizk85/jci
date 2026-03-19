@@ -1,12 +1,13 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { StatusBadge, formatDate } from "@/pages/app/_components/status-badges.tsx";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, CalendarPlus } from "lucide-react";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 import { toast } from "sonner";
 import { useState } from "react";
 import ProjectFormDialog from "./project-form-dialog.tsx";
+import { projectToCalendarUrl } from "@/pages/app/_components/google-calendar.ts";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { ConvexError } from "convex/values";
 
@@ -69,6 +70,11 @@ export default function ProjectTable({
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      <a href={projectToCalendarUrl(project)} target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">
+                        <Button size="icon-sm" variant="ghost">
+                          <CalendarPlus className="w-3.5 h-3.5 text-primary" />
+                        </Button>
+                      </a>
                       <Button size="icon-sm" variant="ghost" onClick={() => setEditProject(project)}>
                         <Pencil className="w-3.5 h-3.5" />
                       </Button>

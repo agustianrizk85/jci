@@ -1,7 +1,9 @@
 import { DivisionBadge, getDivisionColor } from "./division-colors.tsx";
 import { StatusBadge, formatDate } from "@/pages/app/_components/status-badges.tsx";
+import { projectToCalendarUrl } from "@/pages/app/_components/google-calendar.ts";
 import { cn } from "@/lib/utils.ts";
-import { CalendarDays, User } from "lucide-react";
+import { CalendarDays, CalendarPlus, User } from "lucide-react";
+import { Button } from "@/components/ui/button.tsx";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 
 type EventCardProps = {
@@ -12,11 +14,12 @@ type EventCardProps = {
 export default function EventCard({ project, isLast }: EventCardProps) {
   const color = getDivisionColor(project.division);
   const startDate = new Date(project.startDate);
-  const endDate = new Date(project.endDate);
   const isSingleDay = project.startDate.split("T")[0] === project.endDate.split("T")[0];
 
   const dayNum = startDate.getDate();
   const dayName = startDate.toLocaleDateString("en-US", { weekday: "short" });
+
+  const calendarUrl = projectToCalendarUrl(project);
 
   return (
     <div className="flex gap-4">
@@ -35,7 +38,14 @@ export default function EventCard({ project, isLast }: EventCardProps) {
       <div className={cn("flex-1 mb-6 p-4 rounded-xl border transition-colors hover:shadow-sm", color.bg, color.border)}>
         <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
           <h4 className="font-bold text-foreground text-sm leading-snug">{project.name}</h4>
-          <StatusBadge status={project.status} type="project" />
+          <div className="flex items-center gap-2">
+            <a href={calendarUrl} target="_blank" rel="noopener noreferrer" title="Add to Google Calendar">
+              <Button size="icon-sm" variant="ghost" className="h-6 w-6">
+                <CalendarPlus className="w-3.5 h-3.5 text-primary" />
+              </Button>
+            </a>
+            <StatusBadge status={project.status} type="project" />
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
