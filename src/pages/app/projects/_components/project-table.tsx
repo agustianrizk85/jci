@@ -14,9 +14,11 @@ import { ConvexError } from "convex/values";
 export default function ProjectTable({
   projects,
   memberNames,
+  divisions,
 }: {
   projects: Doc<"projects">[];
   memberNames: string[];
+  divisions: string[];
 }) {
   const removeProject = useMutation(api.projects.remove);
   const [editProject, setEditProject] = useState<Doc<"projects"> | null>(null);
@@ -34,8 +36,6 @@ export default function ProjectTable({
       }
     }
   };
-
-  const divisions = Array.from(new Set(projects.map((p) => p.division))).sort();
 
   return (
     <>

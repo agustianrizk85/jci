@@ -13,12 +13,13 @@ import ProjectFormDialog from "./_components/project-form-dialog.tsx";
 export default function ProjectsPage() {
   const projects = useQuery(api.projects.listAll, {});
   const members = useQuery(api.members.listAll, {});
+  const allDivisions = useQuery(api.admin.listDivisions, {});
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [divisionFilter, setDivisionFilter] = useState("all");
   const [createOpen, setCreateOpen] = useState(false);
 
-  if (projects === undefined || members === undefined) {
+  if (projects === undefined || members === undefined || allDivisions === undefined) {
     return (
       <div className="p-6 lg:p-8">
         <Skeleton className="h-10 w-48 mb-2" />
@@ -28,7 +29,7 @@ export default function ProjectsPage() {
     );
   }
 
-  const divisions = Array.from(new Set(projects.map((p) => p.division))).sort();
+  const divisions = allDivisions.map((d) => d.name).sort();
   const memberNames = members.map((m) => m.name ?? "").filter(Boolean);
 
   const filtered = projects.filter((p) => {
@@ -106,7 +107,7 @@ export default function ProjectsPage() {
           )}
         </Empty>
       ) : (
-        <ProjectTable projects={filtered} memberNames={memberNames} />
+        <ProjectTable projects={filtered} memberNames={memberNames} divisions={divisions} />
       )}
 
       {createOpen && (

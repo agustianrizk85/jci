@@ -115,6 +115,14 @@ export const updateUserDivision = mutation({
   },
 });
 
+/** List all divisions */
+export const listDivisions = query({
+  args: {},
+  handler: async (ctx) => {
+    return await ctx.db.query("divisions").collect();
+  },
+});
+
 /** Add a new division */
 export const addDivision = mutation({
   args: { name: v.string() },
