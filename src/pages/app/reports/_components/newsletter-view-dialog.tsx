@@ -32,7 +32,7 @@ export default function NewsletterViewDialog({
     );
   }
 
-  const pages = newsletter.pageUrls;
+  const pages = newsletter.pageUrls ?? [];
   const totalPages = pages.length;
   const canPrev = currentPage > 0;
   const canNext = currentPage < totalPages - 1;

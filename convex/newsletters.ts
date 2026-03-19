@@ -27,7 +27,7 @@ export const getById = query({
 
     // Resolve all page image URLs
     const pageUrls = await Promise.all(
-      nl.pageImageIds.map(async (id) => {
+      (nl.pageImageIds ?? []).map(async (id) => {
         const url = await ctx.storage.getUrl(id);
         return { storageId: id, url };
       }),
