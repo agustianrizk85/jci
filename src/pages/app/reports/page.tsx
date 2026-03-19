@@ -2,6 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.t
 import SurveyTab from "./_components/survey-tab.tsx";
 import NewsletterTab from "./_components/newsletter-tab.tsx";
 import PdfExportTab from "./_components/pdf-export-tab.tsx";
+import LpjTab from "./_components/lpj-tab.tsx";
 
 export default function ReportsPage() {
   return (
@@ -12,19 +13,24 @@ export default function ReportsPage() {
           Reports & Surveys
         </h1>
         <p className="text-muted-foreground mt-1">
-          Surveys, newsletters, and exportable PDF reports
+          Surveys, newsletters, LPJ accountability reports, and exportable PDF reports
         </p>
       </div>
 
       <Tabs defaultValue="surveys" className="w-full">
         <TabsList className="mb-6">
           <TabsTrigger value="surveys">Surveys</TabsTrigger>
+          <TabsTrigger value="lpj">LPJ Reports</TabsTrigger>
           <TabsTrigger value="newsletters">Newsletters</TabsTrigger>
           <TabsTrigger value="export">PDF Export</TabsTrigger>
         </TabsList>
 
         <TabsContent value="surveys">
           <SurveyTab />
+        </TabsContent>
+
+        <TabsContent value="lpj">
+          <LpjTab />
         </TabsContent>
 
         <TabsContent value="newsletters">

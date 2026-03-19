@@ -106,4 +106,28 @@ export default defineSchema({
       v.literal("sent"),
     ),
   }),
+
+  lpjReports: defineTable({
+    taskId: v.id("tasks"),
+    eventDate: v.string(),
+    eventLocation: v.optional(v.string()),
+    description: v.string(),
+    budgetPlan: v.number(),
+    budgetActual: v.number(),
+    attendeeCount: v.number(),
+    supportingImageIds: v.optional(v.array(v.id("_storage"))),
+    status: v.union(
+      v.literal("draft"),
+      v.literal("submitted"),
+      v.literal("approved"),
+      v.literal("rejected"),
+    ),
+    submittedBy: v.optional(v.string()),
+    submittedAt: v.optional(v.string()),
+    reviewedBy: v.optional(v.string()),
+    reviewedAt: v.optional(v.string()),
+    reviewNote: v.optional(v.string()),
+  })
+    .index("by_task", ["taskId"])
+    .index("by_status", ["status"]),
 });

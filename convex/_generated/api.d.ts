@@ -15,6 +15,7 @@ import type * as dashboard from "../dashboard.js";
 import type * as dataImport from "../dataImport.js";
 import type * as financials from "../financials.js";
 import type * as kpi from "../kpi.js";
+import type * as lpjReports from "../lpjReports.js";
 import type * as members from "../members.js";
 import type * as newsletters from "../newsletters.js";
 import type * as projects from "../projects.js";
@@ -37,6 +38,7 @@ declare const fullApi: ApiFromModules<{
   dataImport: typeof dataImport;
   financials: typeof financials;
   kpi: typeof kpi;
+  lpjReports: typeof lpjReports;
   members: typeof members;
   newsletters: typeof newsletters;
   projects: typeof projects;
