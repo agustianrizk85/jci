@@ -7,7 +7,7 @@ import AppLayout from "./pages/app/layout.tsx";
 import MembersPage from "./pages/app/members/page.tsx";
 import ProjectsPage from "./pages/app/projects/page.tsx";
 import TasksPage from "./pages/app/tasks/page.tsx";
-import DashboardComingSoon from "./pages/dashboard/coming-soon.tsx";
+import DashboardPage from "./pages/app/dashboard/page.tsx";
 import FinancialsPage from "./pages/app/financials/page.tsx";
 import RoadmapPage from "./pages/app/roadmap/page.tsx";
 import KpiPage from "./pages/app/kpi/page.tsx";
@@ -23,7 +23,7 @@ export default function App() {
 
           {/* App routes with sidebar layout */}
           <Route element={<AppLayout />}>
-            <Route path="/app" element={<DashboardComingSoon />} />
+            <Route path="/app" element={<DashboardPage />} />
             <Route path="/app/members" element={<MembersPage />} />
             <Route path="/app/projects" element={<ProjectsPage />} />
             <Route path="/app/tasks" element={<TasksPage />} />

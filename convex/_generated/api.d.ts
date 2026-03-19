@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as dashboard from "../dashboard.js";
 import type * as financials from "../financials.js";
 import type * as kpi from "../kpi.js";
 import type * as members from "../members.js";
@@ -25,6 +26,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  dashboard: typeof dashboard;
   financials: typeof financials;
   kpi: typeof kpi;
   members: typeof members;
