@@ -6,5 +6,79 @@ export default defineSchema({
     tokenIdentifier: v.string(),
     name: v.optional(v.string()),
     email: v.optional(v.string()),
-  }).index("by_token", ["tokenIdentifier"]),
+    role: v.union(v.literal("Admin"), v.literal("User")),
+    division: v.string(),
+    avatarStorageId: v.optional(v.id("_storage")),
+  })
+    .index("by_token", ["tokenIdentifier"])
+    .index("by_email", ["email"])
+    .index("by_division", ["division"])
+    .index("by_role", ["role"]),
+
+  projects: defineTable({
+    name: v.string(),
+    ownerName: v.string(),
+    division: v.string(),
+    startDate: v.string(),
+    endDate: v.string(),
+    status: v.union(
+      v.literal("planned"),
+      v.literal("in_progress"),
+      v.literal("completed"),
+      v.literal("cancelled"),
+    ),
+  })
+    .index("by_division", ["division"])
+    .index("by_status", ["status"])
+    .index("by_owner_name", ["ownerName"]),
+
+  tasks: defineTable({
+    taskCode: v.string(),
+    title: v.string(),
+    projectName: v.optional(v.string()),
+    division: v.string(),
+    status: v.union(
+      v.literal("complete"),
+      v.literal("in_progress"),
+      v.literal("pending"),
+      v.literal("cancelled"),
+    ),
+    priority: v.union(
+      v.literal("high"),
+      v.literal("medium"),
+      v.literal("low"),
+    ),
+    deadline: v.string(),
+    picName: v.string(),
+    budget: v.number(),
+    budgetRealization: v.number(),
+    note: v.optional(v.string()),
+    attendeeCount: v.optional(v.number()),
+    lpjSubmitted: v.boolean(),
+    lpjSubmittedDate: v.optional(v.string()),
+  })
+    .index("by_task_code", ["taskCode"])
+    .index("by_pic_name", ["picName"])
+    .index("by_status", ["status"])
+    .index("by_division", ["division"])
+    .index("by_priority", ["priority"]),
+
+  // Future tables for upcoming milestones
+  surveys: defineTable({
+    projectName: v.string(),
+    respondentName: v.string(),
+    overallRating: v.number(),
+    feedback: v.optional(v.string()),
+    submittedAt: v.string(),
+  }).index("by_project_name", ["projectName"]),
+
+  newsletters: defineTable({
+    title: v.string(),
+    content: v.string(),
+    generatedAt: v.string(),
+    status: v.union(
+      v.literal("draft"),
+      v.literal("sent"),
+    ),
+  }),
 });
