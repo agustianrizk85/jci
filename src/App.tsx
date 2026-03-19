@@ -8,6 +8,7 @@ import MembersPage from "./pages/app/members/page.tsx";
 import ProjectsPage from "./pages/app/projects/page.tsx";
 import TasksPage from "./pages/app/tasks/page.tsx";
 import DashboardComingSoon from "./pages/dashboard/coming-soon.tsx";
+import FinancialsPage from "./pages/app/financials/page.tsx";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/app/members" element={<MembersPage />} />
             <Route path="/app/projects" element={<ProjectsPage />} />
             <Route path="/app/tasks" element={<TasksPage />} />
+            <Route path="/app/financials" element={<FinancialsPage />} />
           </Route>
 
           {/* Legacy redirect */}
