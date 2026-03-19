@@ -30,11 +30,11 @@ const NAV_ITEMS = [
   { label: "Financials", icon: DollarSign, path: "/app/financials" },
   { label: "Roadmap", icon: Calendar, path: "/app/roadmap" },
   { label: "KPI Dashboard", icon: BarChart3, path: "/app/kpi" },
-  { label: "Newsletter", icon: Mail, path: "/app/newsletter" },
+  { label: "Reports", icon: Mail, path: "/app/reports" },
 ];
 
 // Pages that are built and ready
-const READY_PATHS = new Set(["/app/members", "/app/projects", "/app/tasks", "/app/financials", "/app/roadmap", "/app/kpi"]);
+const READY_PATHS = new Set(["/app/members", "/app/projects", "/app/tasks", "/app/financials", "/app/roadmap", "/app/kpi", "/app/reports"]);
 
 export default function AppLayout() {
   const { removeUser } = useAuth();

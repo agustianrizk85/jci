@@ -1,0 +1,40 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs.tsx";
+import SurveyTab from "./_components/survey-tab.tsx";
+import NewsletterTab from "./_components/newsletter-tab.tsx";
+import PdfExportTab from "./_components/pdf-export-tab.tsx";
+
+export default function ReportsPage() {
+  return (
+    <div className="p-6 lg:p-8">
+      {/* Header */}
+      <div className="mb-6">
+        <h1 className="text-2xl lg:text-3xl font-extrabold text-foreground tracking-tight">
+          Reports & Surveys
+        </h1>
+        <p className="text-muted-foreground mt-1">
+          Surveys, newsletters, and exportable PDF reports
+        </p>
+      </div>
+
+      <Tabs defaultValue="surveys" className="w-full">
+        <TabsList className="mb-6">
+          <TabsTrigger value="surveys">Surveys</TabsTrigger>
+          <TabsTrigger value="newsletters">Newsletters</TabsTrigger>
+          <TabsTrigger value="export">PDF Export</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="surveys">
+          <SurveyTab />
+        </TabsContent>
+
+        <TabsContent value="newsletters">
+          <NewsletterTab />
+        </TabsContent>
+
+        <TabsContent value="export">
+          <PdfExportTab />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
