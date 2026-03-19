@@ -1,14 +1,19 @@
+import LandingHero from "./_components/landing-hero.tsx";
+import LandingFeatures from "./_components/landing-features.tsx";
+import LandingStats from "./_components/landing-stats.tsx";
+import LandingCTA from "./_components/landing-cta.tsx";
+import LandingFooter from "./_components/landing-footer.tsx";
+import LandingNav from "./_components/landing-nav.tsx";
+
 export default function Index() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center space-y-6">
-        <h1 className="text-4xl text-balance font-bold tracking-tight">
-          Welcome to Your Blank App
-        </h1>
-        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Start chatting to build your app
-        </p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <LandingNav />
+      <LandingHero />
+      <LandingStats />
+      <LandingFeatures />
+      <LandingCTA />
+      <LandingFooter />
     </div>
   );
 }
