@@ -9,11 +9,12 @@ import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription } from "@/
 
 export default function MembersPage() {
   const allMembers = useQuery(api.members.listAll, {});
+  const allDivisions = useQuery(api.admin.listDivisions, {});
   const [searchQuery, setSearchQuery] = useState("");
   const [divisionFilter, setDivisionFilter] = useState("all");
   const [roleFilter, setRoleFilter] = useState("all");
 
-  if (allMembers === undefined) {
+  if (allMembers === undefined || allDivisions === undefined) {
     return (
       <div className="p-6 lg:p-8">
         <Skeleton className="h-10 w-48 mb-2" />
@@ -27,8 +28,8 @@ export default function MembersPage() {
     );
   }
 
-  // Extract unique divisions for filter
-  const divisions = Array.from(new Set(allMembers.map((m) => m.division))).sort();
+  // Use divisions from database
+  const divisions = allDivisions.map((d) => d.name).sort();
 
   // Apply filters
   const filtered = allMembers.filter((m) => {

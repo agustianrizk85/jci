@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
 import { useState, useRef } from "react";
 import { toast } from "sonner";
@@ -24,23 +24,6 @@ import { Camera, Loader2 } from "lucide-react";
 import type { Doc, Id } from "@/convex/_generated/dataModel.d.ts";
 
 type MemberWithAvatar = Doc<"users"> & { avatarUrl: string | null };
-
-const DIVISIONS = [
-  "LP",
-  "IPP",
-  "SG",
-  "LT",
-  "GLC",
-  "EVP Internal",
-  "EVP External",
-  "VP External",
-  "VP Internal",
-  "President",
-  "Secretary General",
-  "Local Treasure",
-  "Executive Vice President Internal",
-  "Unassigned",
-];
 
 export default function MemberEditDialog({
   member,
@@ -55,6 +38,9 @@ export default function MemberEditDialog({
 }) {
   const updateProfile = useMutation(api.members.updateProfile);
   const generateUploadUrl = useMutation(api.members.generateUploadUrl);
+  const allDivisions = useQuery(api.admin.listDivisions, {});
+
+  const divisionNames = (allDivisions ?? []).map((d) => d.name).sort();
 
   const [name, setName] = useState(member.name ?? "");
   const [division, setDivision] = useState(member.division);
@@ -195,7 +181,7 @@ export default function MemberEditDialog({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {DIVISIONS.map((d) => (
+                  {divisionNames.map((d) => (
                     <SelectItem key={d} value={d}>
                       {d}
                     </SelectItem>
