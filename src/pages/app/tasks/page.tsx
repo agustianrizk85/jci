@@ -14,12 +14,13 @@ export default function TasksPage() {
   const tasks = useQuery(api.tasks.listAll, {});
   const members = useQuery(api.members.listAll, {});
   const projects = useQuery(api.projects.listAll, {});
+  const dbDivisions = useQuery(api.admin.listDivisions, {});
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [createOpen, setCreateOpen] = useState(false);
 
-  if (tasks === undefined || members === undefined || projects === undefined) {
+  if (tasks === undefined || members === undefined || projects === undefined || dbDivisions === undefined) {
     return (
       <div className="p-6 lg:p-8">
         <Skeleton className="h-10 w-48 mb-2" />
@@ -31,7 +32,12 @@ export default function TasksPage() {
 
   const memberNames = members.map((m) => m.name ?? "").filter(Boolean);
   const projectNames = projects.map((p) => p.name);
-  const divisions = Array.from(new Set(tasks.map((t) => t.division))).sort();
+  const divisions = Array.from(
+    new Set([
+      ...dbDivisions.map((d) => d.name),
+      ...tasks.map((t) => t.division),
+    ])
+  ).sort();
 
   const filtered = tasks.filter((t) => {
     const matchSearch =
