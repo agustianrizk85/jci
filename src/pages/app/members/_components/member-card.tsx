@@ -2,9 +2,10 @@ import { Card, CardContent } from "@/components/ui/card.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import { Mail, Shield, User } from "lucide-react";
+import { Mail, Shield, User, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import MemberEditDialog from "./member-edit-dialog.tsx";
+import MemberDeleteDialog from "./member-delete-dialog.tsx";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
 import { useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api.js";
@@ -39,11 +40,13 @@ function getDivisionColor(division: string): string {
 
 export default function MemberCard({ member }: { member: MemberWithAvatar }) {
   const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const currentUser = useQuery(api.users.getCurrentUser, {});
 
   const isAdmin = currentUser?.role === "Admin";
   const isOwnProfile = currentUser?._id === member._id;
   const canEdit = isAdmin || isOwnProfile;
+  const canDelete = isAdmin && !isOwnProfile;
 
   return (
     <>
@@ -90,16 +93,32 @@ export default function MemberCard({ member }: { member: MemberWithAvatar }) {
               </Badge>
             </div>
 
-            {/* Edit button */}
-            {canEdit && (
-              <Button
-                size="sm"
-                variant="ghost"
-                className="mt-4 text-xs"
-                onClick={() => setEditOpen(true)}
-              >
-                Edit Profile
-              </Button>
+            {/* Action buttons */}
+            {(canEdit || canDelete) && (
+              <div className="flex items-center gap-2 mt-4">
+                {canEdit && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="text-xs gap-1.5 cursor-pointer"
+                    onClick={() => setEditOpen(true)}
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    Edit
+                  </Button>
+                )}
+                {canDelete && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="text-xs gap-1.5 text-destructive hover:text-destructive hover:bg-destructive/10 cursor-pointer"
+                    onClick={() => setDeleteOpen(true)}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    Delete
+                  </Button>
+                )}
+              </div>
             )}
           </div>
         </CardContent>
@@ -111,6 +130,14 @@ export default function MemberCard({ member }: { member: MemberWithAvatar }) {
           isAdmin={isAdmin}
           open={editOpen}
           onOpenChange={setEditOpen}
+        />
+      )}
+
+      {deleteOpen && (
+        <MemberDeleteDialog
+          member={member}
+          open={deleteOpen}
+          onOpenChange={setDeleteOpen}
         />
       )}
     </>
