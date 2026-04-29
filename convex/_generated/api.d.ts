@@ -13,6 +13,7 @@ import type * as admin from "../admin.js";
 import type * as comments from "../comments.js";
 import type * as dashboard from "../dashboard.js";
 import type * as dataImport from "../dataImport.js";
+import type * as feedback from "../feedback.js";
 import type * as financials from "../financials.js";
 import type * as kpi from "../kpi.js";
 import type * as lpjReports from "../lpjReports.js";
@@ -36,6 +37,7 @@ declare const fullApi: ApiFromModules<{
   comments: typeof comments;
   dashboard: typeof dashboard;
   dataImport: typeof dataImport;
+  feedback: typeof feedback;
   financials: typeof financials;
   kpi: typeof kpi;
   lpjReports: typeof lpjReports;

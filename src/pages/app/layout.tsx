@@ -14,6 +14,7 @@ import {
   X,
   Settings,
   FileSpreadsheet,
+  MessageSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -33,11 +34,12 @@ const NAV_ITEMS = [
   { label: "KPI Dashboard", icon: BarChart3, path: "/app/kpi" },
   { label: "Reports", icon: Mail, path: "/app/reports" },
   { label: "Data", icon: FileSpreadsheet, path: "/app/data" },
+  { label: "Feedback", icon: MessageSquare, path: "/app/feedback" },
   { label: "Settings", icon: Settings, path: "/app/settings" },
 ];
 
 // Pages that are built and ready
-const READY_PATHS = new Set(["/app", "/app/members", "/app/projects", "/app/tasks", "/app/financials", "/app/roadmap", "/app/kpi", "/app/reports", "/app/data", "/app/settings"]);
+const READY_PATHS = new Set(["/app", "/app/members", "/app/projects", "/app/tasks", "/app/financials", "/app/roadmap", "/app/kpi", "/app/reports", "/app/data", "/app/feedback", "/app/settings"]);
 
 export default function AppLayout() {
   const { removeUser } = useAuth();

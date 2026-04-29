@@ -15,6 +15,7 @@ import KpiPage from "./pages/app/kpi/page.tsx";
 import ReportsPage from "./pages/app/reports/page.tsx";
 import DataPage from "./pages/app/data/page.tsx";
 import SettingsPage from "./pages/app/settings/page.tsx";
+import FeedbackPage from "./pages/app/feedback/page.tsx";
 
 export default function App() {
   useServiceWorker();
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/app/kpi" element={<KpiPage />} />
             <Route path="/app/reports" element={<ReportsPage />} />
             <Route path="/app/data" element={<DataPage />} />
+            <Route path="/app/feedback" element={<FeedbackPage />} />
             <Route path="/app/settings" element={<SettingsPage />} />
           </Route>
 

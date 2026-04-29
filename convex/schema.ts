@@ -107,6 +107,17 @@ export default defineSchema({
     ),
   }),
 
+  anonymousFeedback: defineTable({
+    fromUserId: v.id("users"),
+    toUserId: v.id("users"),
+    message: v.string(),
+    reply: v.optional(v.string()),
+    repliedAt: v.optional(v.string()),
+    createdAt: v.string(),
+  })
+    .index("by_to_user", ["toUserId"])
+    .index("by_from_user", ["fromUserId"]),
+
   lpjReports: defineTable({
     taskId: v.id("tasks"),
     eventDate: v.string(),
