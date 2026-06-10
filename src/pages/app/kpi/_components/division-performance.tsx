@@ -10,6 +10,9 @@ type DivisionData = {
   budget: number;
   realization: number;
   attendees: number;
+  points: number;
+  pointsEarned: number;
+  pointsRate: number;
 };
 
 function CustomTooltip({ active, payload, label }: {
@@ -37,7 +40,9 @@ export default function DivisionPerformance({ data }: { data: DivisionData[] }) 
   return (
     <div className="bg-card border border-border/50 rounded-xl p-5">
       <h3 className="font-bold text-foreground mb-1">Division Performance</h3>
-      <p className="text-xs text-muted-foreground mb-5">Task completion by division</p>
+      <p className="text-xs text-muted-foreground mb-5">
+        Tasks &amp; points earned by division
+      </p>
       <div className="h-72">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} barGap={4} barCategoryGap="20%">
@@ -62,6 +67,7 @@ export default function DivisionPerformance({ data }: { data: DivisionData[] }) 
             <Legend wrapperStyle={{ fontSize: "12px", paddingTop: "8px" }} />
             <Bar dataKey="total" name="Total Tasks" fill="oklch(0.546 0.245 262.881)" radius={[4, 4, 0, 0]} />
             <Bar dataKey="completed" name="Completed" fill="oklch(0.765 0.177 163.223)" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="pointsEarned" name="Points Earned" fill="oklch(0.795 0.184 86)" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

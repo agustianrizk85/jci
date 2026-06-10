@@ -27,6 +27,8 @@ type NewsletterListItem = {
 export default function NewsletterTab() {
   const newsletters = useQuery(api.newsletters.listAll, {});
   const removeNewsletter = useMutation(api.newsletters.remove);
+  // Original behavior: any signed-in user can publish/edit/delete newsletters.
+  const isAdmin = true;
   const [createOpen, setCreateOpen] = useState(false);
   const [editId, setEditId] = useState<Id<"newsletters"> | null>(null);
   const [viewId, setViewId] = useState<Id<"newsletters"> | null>(null);
@@ -71,11 +73,13 @@ export default function NewsletterTab() {
         <StatCard label="Published" value={String(publishedCount)} />
       </div>
 
-      <div className="flex justify-end">
-        <Button onClick={() => setCreateOpen(true)} className="gap-2">
-          <Plus className="w-4 h-4" /> New Newsletter
-        </Button>
-      </div>
+      {isAdmin && (
+        <div className="flex justify-end">
+          <Button onClick={() => setCreateOpen(true)} className="gap-2">
+            <Plus className="w-4 h-4" /> New Newsletter
+          </Button>
+        </div>
+      )}
 
       {newsletters.length === 0 ? (
         <Empty>
@@ -84,9 +88,11 @@ export default function NewsletterTab() {
             <EmptyTitle>No newsletters yet</EmptyTitle>
             <EmptyDescription>Create your first visual newsletter to share updates</EmptyDescription>
           </EmptyHeader>
-          <EmptyContent>
-            <Button size="sm" onClick={() => setCreateOpen(true)}>Create Newsletter</Button>
-          </EmptyContent>
+          {isAdmin && (
+            <EmptyContent>
+              <Button size="sm" onClick={() => setCreateOpen(true)}>Create Newsletter</Button>
+            </EmptyContent>
+          )}
         </Empty>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -94,6 +100,7 @@ export default function NewsletterTab() {
             <NewsletterCard
               key={nl._id}
               newsletter={nl}
+              isAdmin={isAdmin}
               onView={() => setViewId(nl._id)}
               onEdit={() => setEditId(nl._id)}
               onDelete={() => handleDelete(nl._id, nl.title)}
@@ -143,12 +150,14 @@ function StatCard({ label, value }: { label: string; value: string }) {
 
 function NewsletterCard({
   newsletter,
+  isAdmin,
   onView,
   onEdit,
   onDelete,
   isDeleting,
 }: {
   newsletter: NewsletterListItem;
+  isAdmin: boolean;
   onView: () => void;
   onEdit: () => void;
   onDelete: () => void;
@@ -205,18 +214,22 @@ function NewsletterCard({
           <Button size="sm" variant="ghost" className="flex-1 gap-1.5 text-xs h-8" onClick={onView}>
             <Eye className="w-3.5 h-3.5" /> View
           </Button>
-          <Button size="sm" variant="ghost" className="flex-1 gap-1.5 text-xs h-8" onClick={onEdit}>
-            <Pencil className="w-3.5 h-3.5" /> Edit
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            className="gap-1.5 text-xs h-8 text-destructive hover:text-destructive"
-            onClick={onDelete}
-            disabled={isDeleting}
-          >
-            {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-          </Button>
+          {isAdmin && (
+            <>
+              <Button size="sm" variant="ghost" className="flex-1 gap-1.5 text-xs h-8" onClick={onEdit}>
+                <Pencil className="w-3.5 h-3.5" /> Edit
+              </Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                className="gap-1.5 text-xs h-8 text-destructive hover:text-destructive"
+                onClick={onDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </div>

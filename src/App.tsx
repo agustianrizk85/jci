@@ -1,5 +1,7 @@
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { DefaultProviders } from "./components/providers/default.tsx";
+import { ErrorBoundary } from "./components/error-boundary.tsx";
+import PwaInstallPrompt from "./components/pwa-install-prompt.tsx";
 import { useServiceWorker } from "@/hooks/use-service-worker.ts";
 import AuthCallback from "./pages/auth/Callback.tsx";
 import Index from "./pages/Index.tsx";
@@ -21,35 +23,38 @@ export default function App() {
   useServiceWorker();
 
   return (
-    <DefaultProviders>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/auth/callback" element={<AuthCallback />} />
+    <ErrorBoundary>
+      <DefaultProviders>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/auth/callback" element={<AuthCallback />} />
 
-          {/* App routes with sidebar layout */}
-          <Route element={<AppLayout />}>
-            <Route path="/app" element={<DashboardPage />} />
-            <Route path="/app/members" element={<MembersPage />} />
-            <Route path="/app/projects" element={<ProjectsPage />} />
-            <Route path="/app/tasks" element={<TasksPage />} />
-            <Route path="/app/financials" element={<FinancialsPage />} />
-            <Route path="/app/roadmap" element={<RoadmapPage />} />
-            <Route path="/app/kpi" element={<KpiPage />} />
-            <Route path="/app/reports" element={<ReportsPage />} />
-            <Route path="/app/data" element={<DataPage />} />
-            <Route path="/app/feedback" element={<FeedbackPage />} />
-            <Route path="/app/settings" element={<SettingsPage />} />
-          </Route>
+            {/* App routes with sidebar layout */}
+            <Route element={<AppLayout />}>
+              <Route path="/app" element={<DashboardPage />} />
+              <Route path="/app/members" element={<MembersPage />} />
+              <Route path="/app/projects" element={<ProjectsPage />} />
+              <Route path="/app/tasks" element={<TasksPage />} />
+              <Route path="/app/financials" element={<FinancialsPage />} />
+              <Route path="/app/roadmap" element={<RoadmapPage />} />
+              <Route path="/app/kpi" element={<KpiPage />} />
+              <Route path="/app/reports" element={<ReportsPage />} />
+              <Route path="/app/data" element={<DataPage />} />
+              <Route path="/app/feedback" element={<FeedbackPage />} />
+              <Route path="/app/settings" element={<SettingsPage />} />
+            </Route>
 
-          {/* Legacy redirect */}
-          <Route path="/dashboard" element={<Navigate to="/app" replace />} />
-          <Route path="/dashboard/*" element={<Navigate to="/app" replace />} />
+            {/* Legacy redirect */}
+            <Route path="/dashboard" element={<Navigate to="/app" replace />} />
+            <Route path="/dashboard/*" element={<Navigate to="/app" replace />} />
 
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </DefaultProviders>
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <PwaInstallPrompt />
+        </BrowserRouter>
+      </DefaultProviders>
+    </ErrorBoundary>
   );
 }

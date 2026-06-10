@@ -16,7 +16,7 @@ const MONTH_NAMES = [
 ];
 
 export default function RoadmapPage() {
-  const projects = useQuery(api.roadmap.getTimeline, {});
+  const projects = useQuery(api.roadmap.getTimeline, {}) as Doc<"projects">[] | undefined;
   const [activeMonth, setActiveMonth] = useState<number | null>(null);
   const [divisionFilter, setDivisionFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -24,7 +24,7 @@ export default function RoadmapPage() {
   // Compute divisions from data
   const divisions = useMemo(() => {
     if (!projects) return [];
-    return Array.from(new Set(projects.map((p) => p.division))).sort();
+    return Array.from(new Set(projects.map((p) => String(p.division)))).sort();
   }, [projects]);
 
   // Filter projects

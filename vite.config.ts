@@ -9,6 +9,12 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     port: 5173,
+    proxy: {
+      "/api": {
+        target: "http://localhost:3001",
+        changeOrigin: true,
+      },
+    },
     allowedHosts: true,
     hmr: {
       overlay: false,
@@ -17,7 +23,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), hercules()],
   resolve: {
     alias: {
-      "@/convex": path.resolve(__dirname, "./convex"),
+      "convex/react": path.resolve(__dirname, "./src/lib/convex-react-shim.tsx"),
+      "convex/values": path.resolve(__dirname, "./src/lib/convex-values-shim.ts"),
+      "@/convex": path.resolve(__dirname, "./src/lib/convex-api-shim"),
       "@": path.resolve(__dirname, "./src"),
     },
   },

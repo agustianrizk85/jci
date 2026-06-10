@@ -53,6 +53,7 @@ export default function TaskTable({
                 <TableHead className="font-semibold">PIC</TableHead>
                 <TableHead className="font-semibold">Priority</TableHead>
                 <TableHead className="font-semibold">Status</TableHead>
+                <TableHead className="font-semibold text-center">Points</TableHead>
                 <TableHead className="font-semibold">Deadline</TableHead>
                 <TableHead className="font-semibold text-right">Budget</TableHead>
                 <TableHead className="font-semibold text-right">Realized</TableHead>
@@ -74,6 +75,11 @@ export default function TaskTable({
                   </TableCell>
                   <TableCell>
                     <StatusBadge status={task.status} type="task" />
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <span className="inline-flex items-center justify-center min-w-[28px] px-2 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary">
+                      {task.points ?? 1}
+                    </span>
                   </TableCell>
                   <TableCell className="text-sm">{formatDate(task.deadline)}</TableCell>
                   <TableCell className="text-right text-sm font-mono">

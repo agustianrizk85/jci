@@ -105,7 +105,9 @@ export default function ImportTab() {
     Papa.parse(file, {
       header: true,
       skipEmptyLines: true,
-      dynamicTyping: true,
+      // dynamicTyping disabled: it converts date-looking cells to JS Date objects,
+      // which then serialize to "Sun May 10 2026 ..." and break MySQL DATE inserts.
+      dynamicTyping: false,
       transformHeader: (h) => normalizeHeader(h),
       complete: (results) => {
         if (results.errors.length > 0) {
@@ -173,7 +175,16 @@ export default function ImportTab() {
         }));
         const result = await bulkImportProjects({ rows });
         setImportResult(result);
-        toast.success(`Imported ${result.imported} projects`);
+        if (result.imported > 0) {
+          toast.success(
+            `Imported ${result.imported} projects` +
+              (result.errors.length > 0 ? ` (${result.errors.length} skipped)` : ""),
+          );
+        } else {
+          toast.error(
+            "No projects imported. See errors below.",
+          );
+        }
       } else {
         const rows = parsedData.map((row) => ({
           taskCode: String(row.taskcode ?? ""),
@@ -192,7 +203,14 @@ export default function ImportTab() {
         }));
         const result = await bulkImportTasks({ rows });
         setImportResult(result);
-        toast.success(`Imported ${result.imported} tasks`);
+        if (result.imported > 0) {
+          toast.success(
+            `Imported ${result.imported} tasks` +
+              (result.errors.length > 0 ? ` (${result.errors.length} skipped)` : ""),
+          );
+        } else {
+          toast.error("No tasks imported. See errors below.");
+        }
       }
     } catch (error) {
       if (error instanceof ConvexError) {

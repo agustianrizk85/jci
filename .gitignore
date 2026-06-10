@@ -28,3 +28,11 @@ tsconfig.tsbuildinfo
 
 # Environment variables
 .env*
+
+# Local upload storage (dev)
+/uploads
+
+# Deploy artifacts and build upload
+*.zip
+/dist-upload
+**/php-api/config.php

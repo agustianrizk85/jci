@@ -18,9 +18,12 @@
 
     /* Linting */
     "strict": true,
+    "noImplicitAny": false,
 
     "paths": {
-      "@/convex/*": ["./convex/*"],
+      "convex/react": ["./src/lib/convex-react-shim.tsx"],
+      "convex/values": ["./src/lib/convex-values-shim.ts"],
+      "@/convex/*": ["./src/lib/convex-api-shim/*"],
       "@/*": ["./src/*"]
     }
   },

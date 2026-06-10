@@ -1,90 +1,113 @@
-const CACHE_NAME = "jci-tracker-v1";
-const urlsToCache = ["/", "/icon/icon-192.png", "/icon/icon-512.png"];
+/* JCI Tracker — Service Worker
+   - VERSION di-bump tiap deploy → cache lama auto-purge saat activate
+   - Static assets cache-first (filename hashed)
+   - API requests (/api/* atau host api.*) BYPASS — server kirim no-store header
+   - Navigation network-first
+*/
+const VERSION = "jci-v3-20260521-pwa-install";
+const STATIC_CACHE = `${VERSION}-static`;
 
-// Install event - cache core assets
+const PRECACHE_URLS = [
+  "/",
+  "/site.webmanifest",
+  "/icon/icon-192.png",
+  "/icon/icon-512.png",
+];
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(urlsToCache))
+      .open(STATIC_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))
       .then(() => self.skipWaiting()),
   );
 });
 
-// Fetch event - network first, fall back to cache
-self.addEventListener("fetch", (event) => {
-  // Only handle GET requests - POST/PUT/DELETE cannot be cached
-  if (event.request.method !== "GET") {
-    return;
-  }
-
-  // Handle navigation requests differently
-  if (event.request.mode === "navigate") {
-    event.respondWith(fetch(event.request).catch(() => caches.match("/")));
-    return;
-  }
-
-  // Network-first for other GET requests
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        // Only cache successful responses (status 200-299)
-        if (!response.ok) {
-          return response;
-        }
-        const responseToCache = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache));
-        return response;
-      })
-      .catch(() => caches.match(event.request)),
-  );
-});
-
-// Activate event - clean up old caches
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((cacheNames) => {
-        return Promise.all(
-          cacheNames.map((cacheName) => {
-            if (cacheName !== CACHE_NAME) {
-              return caches.delete(cacheName);
-            }
-          }),
-        );
-      })
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => !k.startsWith(VERSION))
+            .map((k) => caches.delete(k)),
+        ),
+      )
       .then(() => self.clients.claim()),
   );
 });
 
-// Handle push notifications - only show if app is not in focus
-self.addEventListener("push", (event) => {
-  const data = event.data?.json() ?? {};
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
 
-  event.waitUntil(
-    clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
-      const isAppInFocus = clientList.some((client) => client.focused);
+  const url = new URL(req.url);
 
-      // Only show notification if app is not in focus
-      if (!isAppInFocus) {
-        return self.registration.showNotification(data.title, data.options);
-      }
+  // API: bypass cache total
+  if (url.pathname.startsWith("/api/") || url.hostname.startsWith("api.")) {
+    return;
+  }
+
+  // Cross-origin (selain api.* yang sudah dilewatkan): skip
+  if (url.origin !== self.location.origin) return;
+
+  // Navigation: network-first, fallback shell
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req).catch(() =>
+        caches.match("/").then((r) => r || Response.error()),
+      ),
+    );
+    return;
+  }
+
+  // Static: cache-first (hashed filenames aman)
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req)
+        .then((res) => {
+          if (res.ok && res.status === 200) {
+            const clone = res.clone();
+            caches
+              .open(STATIC_CACHE)
+              .then((c) => c.put(req, clone))
+              .catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match("/"));
     }),
   );
 });
 
-// Handle notification clicks - opens/focuses the app
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") self.skipWaiting();
+});
+
+// Push notifications - only show if app is not in focus
+self.addEventListener("push", (event) => {
+  const data = event.data?.json() ?? {};
+  event.waitUntil(
+    clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((clientList) => {
+        const isAppInFocus = clientList.some((client) => client.focused);
+        if (!isAppInFocus) {
+          return self.registration.showNotification(data.title, data.options);
+        }
+      }),
+  );
+});
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-
   event.waitUntil(
     clients.matchAll({ type: "window" }).then((clientList) => {
-      // Focus existing window if found
       for (const client of clientList) {
         if ("focus" in client) return client.focus();
       }
-      // Open new window if none exists
       if (clients.openWindow) return clients.openWindow("/");
     }),
   );

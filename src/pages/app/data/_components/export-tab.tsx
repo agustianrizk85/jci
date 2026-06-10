@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { toast } from "sonner";
 import Papa from "papaparse";
 import { formatCurrency } from "@/pages/app/_components/status-badges.tsx";
+import { toDateInputValue } from "@/lib/utils.ts";
 
 function downloadCsv(csv: string, filename: string) {
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -58,8 +59,8 @@ export default function ExportTab() {
       "Project Name": p.name,
       "Owner": p.ownerName,
       "Division": p.division,
-      "Start Date": p.startDate.split("T")[0],
-      "End Date": p.endDate.split("T")[0],
+      "Start Date": toDateInputValue(p.startDate),
+      "End Date": toDateInputValue(p.endDate),
       "Status": p.status,
     }));
     const csv = Papa.unparse(data, { quotes: true, header: true });
@@ -75,7 +76,7 @@ export default function ExportTab() {
       "Division": t.division,
       "Status": t.status,
       "Priority": t.priority,
-      "Deadline": t.deadline.split("T")[0],
+      "Deadline": toDateInputValue(t.deadline),
       "PIC": t.picName,
       "Budget": t.budget,
       "Budget Realization": t.budgetRealization,

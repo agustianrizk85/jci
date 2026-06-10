@@ -50,6 +50,7 @@ export default function ProjectTable({
                 <TableHead className="font-semibold">Start</TableHead>
                 <TableHead className="font-semibold">End</TableHead>
                 <TableHead className="font-semibold">Status</TableHead>
+                <TableHead className="font-semibold text-center">Points</TableHead>
                 <TableHead className="font-semibold text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -67,6 +68,11 @@ export default function ProjectTable({
                   <TableCell className="text-sm">{formatDate(project.endDate)}</TableCell>
                   <TableCell>
                     <StatusBadge status={project.status} type="project" />
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <span className="inline-flex items-center justify-center min-w-[28px] px-2 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary">
+                      {project.points ?? 1}
+                    </span>
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">

@@ -1,7 +1,7 @@
 import { DivisionBadge, getDivisionColor } from "./division-colors.tsx";
 import { StatusBadge, formatDate } from "@/pages/app/_components/status-badges.tsx";
 import { projectToCalendarUrl } from "@/pages/app/_components/google-calendar.ts";
-import { cn } from "@/lib/utils.ts";
+import { cn, toDateInputValue } from "@/lib/utils.ts";
 import { CalendarDays, CalendarPlus, User } from "lucide-react";
 import { Button } from "@/components/ui/button.tsx";
 import type { Doc } from "@/convex/_generated/dataModel.d.ts";
@@ -14,7 +14,8 @@ type EventCardProps = {
 export default function EventCard({ project, isLast }: EventCardProps) {
   const color = getDivisionColor(project.division);
   const startDate = new Date(project.startDate);
-  const isSingleDay = project.startDate.split("T")[0] === project.endDate.split("T")[0];
+  const isSingleDay =
+    toDateInputValue(project.startDate) === toDateInputValue(project.endDate);
 
   const dayNum = startDate.getDate();
   const dayName = startDate.toLocaleDateString("en-US", { weekday: "short" });

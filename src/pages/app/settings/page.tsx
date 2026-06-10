@@ -6,6 +6,8 @@ import DataOverview from "./_components/data-overview.tsx";
 import UserManagement from "./_components/user-management.tsx";
 import DivisionManagement from "./_components/division-management.tsx";
 import DataMaintenance from "./_components/data-maintenance.tsx";
+import RoleWeightsManagement from "./_components/role-weights-management.tsx";
+import PeriodManagement from "./_components/period-management.tsx";
 
 export default function SettingsPage() {
   const currentUser = useQuery(api.users.getCurrentUser, {});
@@ -84,6 +86,12 @@ function SettingsContent() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <DivisionManagement divisions={data.divisions} />
         <DataMaintenance />
+      </div>
+
+      {/* KPI configuration: role weights + period management */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <RoleWeightsManagement />
+        <PeriodManagement />
       </div>
     </div>
   );

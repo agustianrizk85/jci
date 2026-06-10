@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import { Mail, Shield, User, Pencil, Trash2 } from "lucide-react";
+import { Mail, Shield, User, Pencil, Trash2, Trophy } from "lucide-react";
 import { useState } from "react";
 import MemberEditDialog from "./member-edit-dialog.tsx";
 import MemberDeleteDialog from "./member-delete-dialog.tsx";
@@ -42,11 +42,17 @@ export default function MemberCard({ member }: { member: MemberWithAvatar }) {
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const currentUser = useQuery(api.users.getCurrentUser, {});
+  const kpi = useQuery(api.kpi.getMetrics, {});
 
   const isAdmin = currentUser?.role === "Admin";
   const isOwnProfile = currentUser?._id === member._id;
   const canEdit = isAdmin || isOwnProfile;
   const canDelete = isAdmin && !isOwnProfile;
+
+  const memberStats = kpi?.memberLeaderboard?.find(
+    (m: { name: string; pointsEarned: number; points: number }) =>
+      m.name === member.name,
+  );
 
   return (
     <>
@@ -92,6 +98,19 @@ export default function MemberCard({ member }: { member: MemberWithAvatar }) {
                 {member.role}
               </Badge>
             </div>
+
+            {/* Points earned */}
+            {memberStats && (
+              <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
+                <Trophy className="w-3 h-3" />
+                {memberStats.pointsEarned} pts
+                {memberStats.points > memberStats.pointsEarned && (
+                  <span className="font-normal opacity-70">
+                    / {memberStats.points}
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* Action buttons */}
             {(canEdit || canDelete) && (

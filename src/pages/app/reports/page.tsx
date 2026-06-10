@@ -3,6 +3,7 @@ import SurveyTab from "./_components/survey-tab.tsx";
 import NewsletterTab from "./_components/newsletter-tab.tsx";
 import PdfExportTab from "./_components/pdf-export-tab.tsx";
 import LpjTab from "./_components/lpj-tab.tsx";
+import AnnualReportTab from "./_components/annual-report-tab.tsx";
 
 export default function ReportsPage() {
   return (
@@ -17,13 +18,18 @@ export default function ReportsPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="surveys" className="w-full">
+      <Tabs defaultValue="annual" className="w-full">
         <TabsList className="mb-6">
+          <TabsTrigger value="annual">Laporan Tahunan</TabsTrigger>
           <TabsTrigger value="surveys">Surveys</TabsTrigger>
           <TabsTrigger value="lpj">LPJ Reports</TabsTrigger>
           <TabsTrigger value="newsletters">Newsletters</TabsTrigger>
           <TabsTrigger value="export">PDF Export</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="annual">
+          <AnnualReportTab />
+        </TabsContent>
 
         <TabsContent value="surveys">
           <SurveyTab />

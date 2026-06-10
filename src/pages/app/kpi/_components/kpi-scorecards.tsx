@@ -7,6 +7,7 @@ import {
   Wallet,
   Users,
   TrendingUp,
+  Trophy,
 } from "lucide-react";
 
 type Scorecards = {
@@ -23,6 +24,9 @@ type Scorecards = {
   budgetUtilization: number;
   totalAttendees: number;
   totalMembers: number;
+  totalPoints?: number;
+  pointsEarned?: number;
+  pointsEarnedRate?: number;
 };
 
 const CARDS = [
@@ -31,7 +35,7 @@ const CARDS = [
     label: "Task Completion",
     icon: CheckCircle2,
     color: "text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-900/30",
-    getValue: (d: Scorecards) => `${d.taskCompletionRate}%`,
+    getValue: (d: Scorecards) => `${formatPercent(d.taskCompletionRate)}%`,
     getSub: (d: Scorecards) => `${d.completedTasks} of ${d.totalTasks} tasks`,
   },
   {
@@ -39,7 +43,7 @@ const CARDS = [
     label: "Project Completion",
     icon: FolderKanban,
     color: "text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/30",
-    getValue: (d: Scorecards) => `${d.projectCompletionRate}%`,
+    getValue: (d: Scorecards) => `${formatPercent(d.projectCompletionRate)}%`,
     getSub: (d: Scorecards) => `${d.completedProjects} of ${d.totalProjects} projects`,
   },
   {
@@ -47,7 +51,7 @@ const CARDS = [
     label: "LPJ Submission Rate",
     icon: FileCheck,
     color: "text-violet-600 dark:text-violet-400 bg-violet-100 dark:bg-violet-900/30",
-    getValue: (d: Scorecards) => `${d.lpjRate}%`,
+    getValue: (d: Scorecards) => `${formatPercent(d.lpjRate)}%`,
     getSub: (d: Scorecards) => `${d.lpjSubmitted} of ${d.totalTasks} submitted`,
   },
   {
@@ -55,7 +59,7 @@ const CARDS = [
     label: "Budget Utilization",
     icon: Wallet,
     color: "text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-900/30",
-    getValue: (d: Scorecards) => `${d.budgetUtilization}%`,
+    getValue: (d: Scorecards) => `${formatPercent(d.budgetUtilization)}%`,
     getSub: (d: Scorecards) => formatCurrency(d.totalRealization),
   },
   {
@@ -74,7 +78,21 @@ const CARDS = [
     getValue: (d: Scorecards) => String(d.totalMembers),
     getSub: () => "Board members",
   },
+  {
+    key: "points" as const,
+    label: "Points Earned",
+    icon: Trophy,
+    color: "text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900/30",
+    getValue: (d: Scorecards) => String(d.pointsEarned ?? 0),
+    getSub: (d: Scorecards) =>
+      `${d.pointsEarned ?? 0} of ${d.totalPoints ?? 0} (${formatPercent(d.pointsEarnedRate ?? 0)}%)`,
+  },
 ];
+
+function formatPercent(value: number) {
+  if (!Number.isFinite(value)) return "0";
+  return String(Math.round(value));
+}
 
 export default function KpiScorecards({ data }: { data: Scorecards }) {
   return (

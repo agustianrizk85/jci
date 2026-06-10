@@ -21,6 +21,7 @@ import {
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
 import LpjFormDialog from "./lpj-form-dialog.tsx";
 import LpjDetailDialog from "./lpj-detail-dialog.tsx";
+import { useIsAdmin } from "@/hooks/use-is-admin.ts";
 
 type LpjStatus = "draft" | "submitted" | "approved" | "rejected";
 
@@ -33,7 +34,9 @@ const STATUS_CONFIG: Record<LpjStatus, { label: string; icon: typeof Clock; clas
 
 export default function LpjTab() {
   const reports = useQuery(api.lpjReports.listAll, {});
+  const currentUser = useQuery(api.users.getCurrentUser, {});
   const removeLpj = useMutation(api.lpjReports.remove);
+  const isAdmin = useIsAdmin();
   const [createOpen, setCreateOpen] = useState(false);
   const [editId, setEditId] = useState<Id<"lpjReports"> | null>(null);
   const [viewId, setViewId] = useState<Id<"lpjReports"> | null>(null);
@@ -152,6 +155,14 @@ export default function LpjTab() {
             const variance = report.budgetPlan > 0
               ? ((report.budgetActual - report.budgetPlan) / report.budgetPlan * 100)
               : 0;
+            const isOwner =
+              currentUser?._id !== undefined &&
+              report.submittedById === currentUser._id;
+            // Semua user yang login bisa edit & hapus LPJ (gak peduli status & role)
+            void isAdmin;
+            void isOwner;
+            const canEdit = !!currentUser?._id;
+            const canDelete = !!currentUser?._id;
 
             return (
               <div
@@ -207,12 +218,12 @@ export default function LpjTab() {
                     <Button size="sm" variant="ghost" className="gap-1.5 text-xs h-8" onClick={() => setViewId(report._id)}>
                       <Eye className="w-3.5 h-3.5" /> View
                     </Button>
-                    {(report.status === "draft" || report.status === "rejected") && (
+                    {canEdit && (
                       <Button size="sm" variant="ghost" className="gap-1.5 text-xs h-8" onClick={() => setEditId(report._id)}>
                         <Pencil className="w-3.5 h-3.5" /> Edit
                       </Button>
                     )}
-                    {report.status === "draft" && (
+                    {canDelete && (
                       <Button
                         size="sm"
                         variant="ghost"

@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import { Loader2, X, ImagePlus } from "lucide-react";
 import { ConvexError } from "convex/values";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
+import { toDateInputValue } from "@/lib/utils.ts";
 
 type SupportingImage = {
   storageId: Id<"_storage">;
@@ -95,7 +96,7 @@ function LpjFormContent({
   const generateUploadUrl = useMutation(api.lpjReports.generateUploadUrl);
 
   const [selectedTaskId, setSelectedTaskId] = useState<string>(report?.taskId ?? "");
-  const [eventDate, setEventDate] = useState(report?.eventDate ?? "");
+  const [eventDate, setEventDate] = useState(toDateInputValue(report?.eventDate));
   const [eventLocation, setEventLocation] = useState(report?.eventLocation ?? "");
   const [description, setDescription] = useState(report?.description ?? "");
   const [budgetPlan, setBudgetPlan] = useState(String(report?.budgetPlan ?? ""));
@@ -118,7 +119,7 @@ function LpjFormContent({
       setBudgetPlan(String(task.budget));
       setBudgetActual(String(task.budgetRealization));
       setAttendeeCount(String(task.attendeeCount));
-      setEventDate(task.deadline);
+      setEventDate(toDateInputValue(task.deadline));
     }
   };
 
@@ -208,7 +209,7 @@ function LpjFormContent({
           budgetPlan: Number(budgetPlan) || 0,
           budgetActual: Number(budgetActual) || 0,
           attendeeCount: Number(attendeeCount) || 0,
-          supportingImageIds: allImageIds.length > 0 ? allImageIds : undefined,
+          supportingImageIds: allImageIds,
         });
         if (action === "submit") {
           await submitLpj({ id: report._id });

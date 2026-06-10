@@ -7,6 +7,7 @@ import {
   Users,
   ClipboardList,
   FileCheck,
+  Trophy,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card.tsx";
 import { cn } from "@/lib/utils.ts";
@@ -28,6 +29,9 @@ type ScorecardsData = {
   totalMembers: number;
   totalSurveys: number;
   overdueTasks: number;
+  totalPoints?: number;
+  pointsEarned?: number;
+  pointsEarnedRate?: number;
 };
 
 type CardItem = {
@@ -111,6 +115,14 @@ export default function DashboardScorecards({ data }: { data: ScorecardsData }) 
       icon: AlertTriangle,
       color: data.overdueTasks > 0 ? "text-red-600 dark:text-red-400" : "text-emerald-600 dark:text-emerald-400",
       bgColor: data.overdueTasks > 0 ? "bg-red-100 dark:bg-red-900/30" : "bg-emerald-100 dark:bg-emerald-900/30",
+    },
+    {
+      label: "Points Earned",
+      value: data.pointsEarned ?? 0,
+      subtitle: `${data.pointsEarned ?? 0} of ${data.totalPoints ?? 0} (${data.pointsEarnedRate ?? 0}%)`,
+      icon: Trophy,
+      color: "text-yellow-600 dark:text-yellow-400",
+      bgColor: "bg-yellow-100 dark:bg-yellow-900/30",
     },
   ];
 

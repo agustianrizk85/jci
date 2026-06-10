@@ -173,9 +173,6 @@ export const update = mutation({
     if (!report) {
       throw new ConvexError({ code: "NOT_FOUND", message: "LPJ report not found" });
     }
-    if (report.status !== "draft" && report.status !== "rejected") {
-      throw new ConvexError({ code: "BAD_REQUEST", message: "Only draft or rejected reports can be edited" });
-    }
 
     const { id, ...updates } = args;
     const filteredUpdates: Record<string, unknown> = {};
@@ -183,7 +180,7 @@ export const update = mutation({
       if (value !== undefined) filteredUpdates[key] = value;
     }
 
-    // If rejected, reset to draft on edit
+    // If rejected, reset to draft on edit (so owner can resubmit)
     if (report.status === "rejected") {
       filteredUpdates.status = "draft";
       filteredUpdates.reviewedBy = undefined;
@@ -292,9 +289,6 @@ export const remove = mutation({
     const report = await ctx.db.get(args.id);
     if (!report) {
       throw new ConvexError({ code: "NOT_FOUND", message: "LPJ report not found" });
-    }
-    if (report.status !== "draft") {
-      throw new ConvexError({ code: "BAD_REQUEST", message: "Only draft reports can be deleted" });
     }
 
     // Clean up supporting images

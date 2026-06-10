@@ -17,7 +17,6 @@ import { cn } from "@/lib/utils.ts";
 import { ConvexError } from "convex/values";
 import { formatDate, formatCurrency } from "@/pages/app/_components/status-badges.tsx";
 import type { Id } from "@/convex/_generated/dataModel.d.ts";
-import { useAuth } from "@/hooks/use-auth.ts";
 
 type LpjStatus = "draft" | "submitted" | "approved" | "rejected";
 
@@ -39,17 +38,33 @@ export default function LpjDetailDialog({
 }) {
   const report = useQuery(api.lpjReports.getById, { id: reportId });
   const reviewLpj = useMutation(api.lpjReports.review);
-  const { user } = useAuth();
+  const currentUser = useQuery(api.users.getCurrentUser, {});
+  const isAdmin = currentUser?.role === "Admin";
   const [reviewNote, setReviewNote] = useState("");
   const [reviewing, setReviewing] = useState(false);
   const [showReviewForm, setShowReviewForm] = useState(false);
 
-  if (!report) {
+  if (report === undefined) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="sm:max-w-2xl max-h-[95vh]">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-64 w-full" />
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  if (report === null) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Report Not Found</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            This LPJ report no longer exists. It may have been deleted.
+          </p>
         </DialogContent>
       </Dialog>
     );
@@ -189,8 +204,8 @@ export default function LpjDetailDialog({
             </div>
           )}
 
-          {/* Submission info */}
-          {report.submittedBy && (
+          {/* Submission info — hidden for drafts (no submission yet) */}
+          {report.status !== "draft" && report.submittedBy && (
             <div className="text-xs text-muted-foreground border-t border-border/50 pt-3">
               Submitted by {report.submittedBy}{report.submittedAt ? ` on ${formatDate(report.submittedAt)}` : ""}
             </div>
@@ -217,7 +232,7 @@ export default function LpjDetailDialog({
           )}
 
           {/* Review form (for admins on submitted reports) */}
-          {report.status === "submitted" && (
+          {report.status === "submitted" && isAdmin && (
             <div className="border-t border-border/50 pt-4 space-y-4">
               {!showReviewForm ? (
                 <Button

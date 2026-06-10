@@ -21,12 +21,27 @@ export default function NewsletterViewDialog({
   const newsletter = useQuery(api.newsletters.getById, { id: newsletterId });
   const [currentPage, setCurrentPage] = useState(0);
 
-  if (!newsletter) {
+  if (newsletter === undefined) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="sm:max-w-3xl max-h-[95vh]">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="aspect-[3/4] w-full rounded-xl" />
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+  if (newsletter === null) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Newsletter Not Found</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            This newsletter no longer exists.
+          </p>
         </DialogContent>
       </Dialog>
     );
